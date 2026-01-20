@@ -1,0 +1,158 @@
+<sk-dataset id="dsFretesId" sk-dataset-created="ctrl.onDatasetCreated(dataset)" sk-refresh-handler="ctrl.refreshHandler(request)" sk-standalone>
+    <sk-dsfield-md name="MSG" description="Mensagem"></sk-dsfield-md>
+    <sk-dsfield-md name="CHAVECTE" description="Chave CTe"></sk-dsfield-md>
+    <sk-dsfield-md name="NROCTE" description="Nro CTe"></sk-dsfield-md>
+    <sk-dsfield-md name="CNPJEMISSOR" description="CNPJ Emissor"></sk-dsfield-md>
+    <sk-dsfield-md name="CNPJDESTINATARIO" description="CNPJ Destinatário"></sk-dsfield-md>
+    <sk-dsfield-md name="CHAVENFE" description="Chave NFe"></sk-dsfield-md>
+    <sk-dsfield-md name="NUNOTANFE" description="Nro.Único NFe"></sk-dsfield-md>
+    <sk-dsfield-md name="VLRTOTCTE" description="Vlr. Total CTe" user-type="F"></sk-dsfield-md>
+    <sk-dsfield-md name="VLRPROPFRETENFE" description="Vlr do CTe por NFe" user-type="F"></sk-dsfield-md>
+    <sk-dsfield-md name="VLRCALCULADO" description="Vlr. da Tabela Frete NFe" user-type="F"></sk-dsfield-md>
+    <sk-dsfield-md name="VLRLANCMANUAL" description="Vlr. Lançamento Manual" user-type="F"></sk-dsfield-md>
+    <sk-dsfield-md name="USULANCMANUAL" description="Usuário Lançamento Manual" user-type="S"></sk-dsfield-md>
+    <sk-dsfield-md name="VLRDIFERENCA" description="Vlr. Diferença" user-type="F"></sk-dsfield-md>
+    <sk-dsfield-md name="VLRTOTNFE" description="Vlr. Total NFe" user-type="F"></sk-dsfield-md>
+</sk-dataset>
+<sk-vbox sk-layout-padding flex>
+    <span class="text-bold" sk-font-size="15px" layout layout-align="center center" >{{ctrl.msg}}</span>
+    <span class="text-bold" sk-font-size="14px" layout layout-align="center center" sk-margin-top="10px">Escolha uma das opções para prosseguir</span>
+    <sk-vbox sk-margin-top="10px">
+        <sk-radio-input
+            sk-value="ctrl.inputValue"
+            sk-option="D"
+            sk-name="optLancFrete">
+            Desconsiderar o Lançamento do CTe
+        </sk-radio-input>
+        <sk-radio-input
+            sk-value="ctrl.inputValue"
+            sk-option="C"
+            sk-name="optLancFrete">
+            Considerar o Lançamento para o desconto ser lançado na Fatura
+        </sk-radio-input>
+    </sk-vbox>
+    <sk-vbox sk-margin-top="10px" flex>
+        <sk-hbox sk-padding="5px" sk-width="100%" layout-align="start center" style="background-color: #eee;">
+            <sk-navigator dataset="ctrl.dsFretes" 
+                sk-show-add-button="false"
+                sk-show-refresh-button="false"
+                sk-show-remove-button="false"
+                sk-show-save-button="false"
+                sk-show-copy-button="false">
+            </sk-navigator>
+            <sk-hbox flex layout-align="end">
+                <sk-rows-counter sk-dataset="ctrl.dsFretes"></sk-rows-counter>
+            </sk-hbox>
+        </sk-hbox>
+        <sk-simple-form sk-columns="1" sk-in-line="true" sk-margin-top="10px">
+            <sk-simple-item sk-label="definicoes.EntradaCTe.mensagem" flex>
+                <sk-text-area sk-dataset="ctrl.dsFretes" sk-field-name="MSG" sk-enabled="false" sk-height="150"></sk-text-area>
+            </sk-simple-item>
+            <sk-simple-item sk-label="definicoes.EntradaCTe.chaveCte" flex>
+                <sk-text-input sk-dataset="ctrl.dsFretes" sk-field-name="CHAVECTE" sk-enabled="false" sk-width="350px"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item sk-label="definicoes.EntradaCTe.nroCte" flex>
+                <sk-number-input sk-dataset="ctrl.dsFretes" sk-field-name="NROCTE" sk-precision="0" sk-enabled="false" sk-width="100px"></sk-number-input>
+            </sk-simple-item>
+            <sk-simple-item sk-label="definicoes.EntradaCTe.cnpjEmissor" flex>
+                <sk-text-input sk-dataset="ctrl.dsFretes" sk-field-name="CNPJEMISSOR" sk-enabled="false" sk-width="150px"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item sk-label="definicoes.EntradaCTe.cnpjDestinatario" flex>
+                <sk-text-input sk-dataset="ctrl.dsFretes" sk-field-name="CNPJDESTINATARIO" sk-enabled="false" sk-width="150px"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item sk-label="definicoes.EntradaCTe.chaveNfe" flex>
+                <sk-text-input sk-dataset="ctrl.dsFretes" sk-field-name="CHAVENFE" sk-enabled="false" sk-width="350px"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item sk-label="definicoes.EntradaCTe.nroUnicoNfe" flex>
+                <sk-number-input sk-dataset="ctrl.dsFretes" sk-field-name="NUNOTANFE" sk-precision="0" sk-enabled="false" sk-width="100px"></sk-number-input>
+            </sk-simple-item>
+            <sk-simple-item sk-label="definicoes.EntradaCTe.vlrTotalNfe" flex>
+                <sk-number-input sk-dataset="ctrl.dsFretes" sk-field-name="VLRTOTNFE" sk-enabled="false" sk-width="100px" sk-precision="2"></sk-number-input>
+            </sk-simple-item>
+            <sk-simple-item sk-label="definicoes.EntradaCTe.vlrTotalCte" flex>
+                <sk-number-input sk-dataset="ctrl.dsFretes" sk-field-name="VLRTOTCTE" sk-enabled="false" sk-width="100px" sk-precision="2"></sk-number-input>
+            </sk-simple-item>
+            <sk-simple-item sk-label="definicoes.EntradaCTe.vlrDoCtePorNfe" flex>
+                <sk-number-input sk-dataset="ctrl.dsFretes" sk-field-name="VLRPROPFRETENFE" sk-enabled="false" sk-width="100px" sk-precision="2"></sk-number-input>
+            </sk-simple-item>
+            <sk-simple-item sk-label="definicoes.EntradaCTe.vlrTabelaFreteNfe" flex>
+                <sk-number-input sk-dataset="ctrl.dsFretes" sk-field-name="VLRCALCULADO" sk-enabled="false" sk-width="100px" sk-precision="2"></sk-number-input>
+            </sk-simple-item>
+            <sk-simple-item sk-label="definicoes.EntradaCTe.vlrLancadoManual" flex>
+                <sk-number-input sk-dataset="ctrl.dsFretes" sk-field-name="VLRLANCMANUAL" sk-enabled="false" sk-width="100px" sk-precision="2"></sk-number-input>
+            </sk-simple-item>
+            <sk-simple-item sk-label="definicoes.EntradaCTe.usuLancManual" flex>
+                <sk-text-input sk-dataset="ctrl.dsFretes" sk-field-name="USULANCMANUAL" sk-enabled="false" sk-width="350px"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item sk-label="definicoes.EntradaCTe.vlrDiferenca" flex>
+                <sk-number-input sk-dataset="ctrl.dsFretes" sk-field-name="VLRDIFERENCA" sk-enabled="false" sk-width="100px" sk-precision="2"></sk-number-input>
+            </sk-simple-item>
+        </sk-simple-form>
+        <!--sk-double-face-panel layout flex sk-default-face-index="FORM_FACE">
+            <sk-top-bar layout-padding flex>
+                <sk-grid-config sk-config-name="{{ctrl.gridConfigFretesFora}}"></sk-grid-config>
+                <sk-hbox flex layout-align="end">
+                    <sk-rows-counter sk-dataset="ctrl.dsFretes"></sk-rows-counter>
+                </sk-hbox>
+            </sk-top-bar>
+            <sk-face-one layout>
+                <sk-vbox flex layout-top-padding>
+                    <sk-simple-form sk-columns="1" sk-in-line="true">
+                        <sk-simple-item sk-label="hnzentradascte.EntradaCTe.mensagem" flex>
+                            <sk-text-area sk-dataset="ctrl.dsFretes" sk-field-name="MSG" sk-enabled="false" sk-height="200"></sk-text-area>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="hnzentradascte.EntradaCTe.chaveCte" flex>
+                            <sk-text-input sk-dataset="ctrl.dsFretes" sk-field-name="CHAVECTE" sk-enabled="false"></sk-text-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="hnzentradascte.EntradaCTe.nroCte" flex>
+                            <sk-number-input sk-dataset="ctrl.dsFretes" sk-field-name="NROCTE" sk-precision="0" sk-enabled="false" sk-width="100px"></sk-number-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="hnzentradascte.EntradaCTe.cnpjEmissor" flex>
+                            <sk-text-input sk-dataset="ctrl.dsFretes" sk-field-name="CNPJEMISSOR" sk-enabled="false" sk-width="150px"></sk-text-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="hnzentradascte.EntradaCTe.cnpjDestinatario" flex>
+                            <sk-text-input sk-dataset="ctrl.dsFretes" sk-field-name="CNPJDESTINATARIO" sk-enabled="false" sk-width="150px"></sk-text-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="hnzentradascte.EntradaCTe.chaveNfe" flex>
+                            <sk-text-input sk-dataset="ctrl.dsFretes" sk-field-name="CHAVENFE" sk-enabled="false"></sk-text-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="hnzentradascte.EntradaCTe.nroUnicoNfe" flex>
+                            <sk-number-input sk-dataset="ctrl.dsFretes" sk-field-name="NUNOTANFE" sk-precision="0" sk-enabled="false" sk-width="100px"></sk-number-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="hnzentradascte.EntradaCTe.vlrTotalNfe" flex>
+                            <sk-text-input sk-dataset="ctrl.dsFretes" sk-field-name="VLRTOTNFE" sk-enabled="false" sk-width="100px" sk-align="right"></sk-text-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="hnzentradascte.EntradaCTe.vlrTotalCte" flex>
+                            <sk-text-input sk-dataset="ctrl.dsFretes" sk-field-name="VLRTOTCTE" sk-enabled="false" sk-width="100px" sk-align="right"></sk-text-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="hnzentradascte.EntradaCTe.vlrDoCtePorNfe" flex>
+                            <sk-text-input sk-dataset="ctrl.dsFretes" sk-field-name="VLRPROPFRETENFE" sk-enabled="false" sk-width="100px" sk-align="right"></sk-text-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="hnzentradascte.EntradaCTe.vlrTabelaFreteNfe" flex>
+                            <sk-text-input sk-dataset="ctrl.dsFretes" sk-field-name="VLRCALCULADO" sk-enabled="false" sk-width="100px" sk-align="right"></sk-text-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="hnzentradascte.EntradaCTe.vlrLancadoManual" flex>
+                            <sk-text-input sk-dataset="ctrl.dsFretes" sk-field-name="VLRLANCMANUAL" sk-enabled="false" sk-width="100px" sk-align="right"></sk-text-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="hnzentradascte.EntradaCTe.vlrDiferenca" flex>
+                            <sk-text-input sk-dataset="ctrl.dsFretes" sk-field-name="VLRDIFERENCA" sk-enabled="false" sk-width="100px" sk-align="right"></sk-text-input>
+                        </sk-simple-item>
+                    </sk-simple-form>
+                </sk-vbox>
+            </sk-face-one>
+            <sk-face-two layout style="min-height: 200px;">
+                <sk-datagrid id="gridFretes" 
+                    sk-dataset="ctrl.dsFretes"
+                    sk-datagrid-interceptor="ctrl"
+                    sk-on-datagrid-loaded="ctrl.onDatagridLoaded(datagrid)"
+                    sk-allow-multiple-selection="false"
+                    sk-config-name="{{ctrl.gridConfigFretesFora}}"
+                    sk-editable="false"
+                    sk-disable-tour="true" 
+                    sk-focus-to-after-refresh="false"
+                    flex>
+                </sk-datagrid>
+            </sk-face-two>
+        </sk-double-face-panel-->
+    </sk-vbox>
+</sk-vbox>

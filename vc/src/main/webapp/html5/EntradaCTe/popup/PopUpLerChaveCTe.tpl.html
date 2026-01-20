@@ -1,0 +1,47 @@
+<sk-dataset id="dsChaveAcessoId" sk-dataset-created="ctrl.onDatasetCreated(dataset)" sk-refresh-handler="ctrl.refreshHandler(request)" sk-standalone>
+    <sk-dsfield-md name="CHAVEACESSO" description="Chave de acesso"></sk-dsfield-md>
+    <sk-dsfield-md name="NOMEFANTEMIT" description="Nome Fantasia Emit."></sk-dsfield-md>
+    <sk-dsfield-md name="RAZAOEMIT" description="Razão Social Emit."></sk-dsfield-md>
+    <sk-dsfield-md name="CNPJEMIT" description="CNPJ Emitente"></sk-dsfield-md>
+    <sk-dsfield-md name="QTDVOL" description="Qtd.Vol."></sk-dsfield-md>
+    <sk-dsfield-md name="NATOP" description="Natureza da Operação"></sk-dsfield-md>
+    <sk-dsfield-md name="CFOP" description="CFOP"></sk-dsfield-md>
+    <sk-dsfield-md name="NUMNOTA" description="Nro"></sk-dsfield-md>
+    <sk-dsfield-md name="CODEMP" description="Cód.Empresa"></sk-dsfield-md>
+    <sk-dsfield-md name="SITUACAO" description="Situação"></sk-dsfield-md>
+    <sk-dsfield-md name="NUARQUIVO" description="Nro.Arquivo"></sk-dsfield-md>
+    <sk-dsfield-md name="CODPARC" description="Cód.Fornecedor" visible="false"></sk-dsfield-md>
+    <sk-dsfield-md name="VLRFRETEAMAIOR" description="Valor Frete a maior" visible="false"></sk-dsfield-md>
+    <sk-dsfield-md name="VLRCTE" description="Valor CTe" visible="false"></sk-dsfield-md>
+    <sk-dsfield-md name="VLRTOTTABCTELANC" description="Valor Total de Tabela dos Ctes Lançados" visible="false"></sk-dsfield-md>
+    <sk-dsfield-md name="DHEMISS" description="Data de Emissão" ></sk-dsfield-md>
+    <sk-dsfield-md name="PRAZOPGTOFORN" description="Prazo de Pagamento da Transportadora" visible="false"></sk-dsfield-md>
+    <sk-dsfield-md name="DTMINVENCFATCTE" description="Data Mínima Vencimento Fatura CTe" visible="false"></sk-dsfield-md>
+</sk-dataset>
+<sk-vbox gap="8" flex>
+    <sk-hbox layout-align="start center" gap="8" sk-width="100%">
+        <label sk-i18n="definicoes.EntradaCTe.chaveDeAcesso"></label>
+        <span sk-color="red">*</span>
+        <sk-text-input id="chaveInput" sk-value="ctrl.txtChaveAcesso" sk-restrict="[^0-9]" sk-keydown="ctrl.keyDownEvents($event)" autocomplete="off" skl-set-focus-on-dependency="ctrl.setFocusOnChaveAcesso()" flex></sk-text-input>
+    </sk-hbox>
+    <sk-hbox layout-align="start center">
+        <button default style="height: 35px;" ng-click="ctrl.removerSelecionados()">
+            <sk-icon font-icon="bin"></sk-icon>
+            {{'definicoes.EntradaCTe.btnRemoverSelecionados' | translate}}
+        </button>
+        <sk-hbox flex layout-align="end">
+            <sk-grid-printer sk-grid-controller="ctrl.gridChaveAcesso" class="btn-export" sk-title="Registros Chaves de Acesso" sk-margin-right="5px" sk-i18n></sk-grid-printer>
+            <sk-rows-counter sk-dataset="ctrl.dsChaveAcesso"></sk-rows-counter>
+        </sk-hbox>
+    </sk-hbox>
+    <sk-datagrid id="gridChaveAcesso" 
+        sk-dataset="ctrl.dsChaveAcesso"
+        sk-datagrid-interceptor="ctrl"
+        sk-on-datagrid-loaded="ctrl.onDatagridLoaded(datagrid)"
+        sk-allow-multiple-selection="true"
+        sk-editable="false"
+        sk-disable-tour="true" 
+        sk-focus-to-after-refresh="false"
+        flex>
+    </sk-datagrid>
+</sk-vbox>

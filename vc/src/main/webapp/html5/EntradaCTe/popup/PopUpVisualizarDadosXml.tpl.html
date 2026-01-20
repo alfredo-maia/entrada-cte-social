@@ -1,0 +1,392 @@
+<sk-dataset id="dsXmlViewId" sk-dataset-created="ctrl.onDatasetCreated(dataset)" sk-refresh-handler="ctrl.refreshHandler(request)" sk-standalone>
+    <sk-dsfield-md name="CODPRODFORN" description="Cód.Produto Fornecedor"></sk-dsfield-md>
+    <sk-dsfield-md name="CODINTERNO" description="Código Interno"></sk-dsfield-md>
+    <sk-dsfield-md name="DESCRFORN" description="Descrição Fornecedor"></sk-dsfield-md>
+    <sk-dsfield-md name="DESCRINTERNA" description="Descrição Interna"></sk-dsfield-md>
+    <sk-dsfield-md name="CODCATALOGO" description="Cód. Catálogo"></sk-dsfield-md>
+    <sk-dsfield-md name="UNFORN" description="UN Fornecedor"></sk-dsfield-md>
+    <sk-dsfield-md name="UNINTERNA" description="UN Interna"></sk-dsfield-md>
+    <sk-dsfield-md name="CODBARRA" description="Código Barras"></sk-dsfield-md>
+    <sk-dsfield-md name="QUANTIDADE" description="Quantidade"></sk-dsfield-md>
+    <sk-dsfield-md name="VLRUNIT" description="Vlr. Unitário"></sk-dsfield-md>
+    <sk-dsfield-md name="VLRICMS" description="Vlr. ICMS"></sk-dsfield-md>
+    <sk-dsfield-md name="VLRPIS" description="Vlr. PIS"></sk-dsfield-md>
+    <sk-dsfield-md name="VLRCOFINS" description="Vlr. COFINS"></sk-dsfield-md>
+    <sk-dsfield-md name="VLRIPI" description="Vlr. IPI"></sk-dsfield-md>
+    <sk-dsfield-md name="VLRDESC" description="Vlr. Desconto"></sk-dsfield-md>
+    <sk-dsfield-md name="VLRTOTAL" description="Vlr. Total"></sk-dsfield-md>
+    <sk-dsfield-md name="NCM" description="NCM"></sk-dsfield-md>
+</sk-dataset>
+<sk-dataset id="dsXmlViewInfoCargaId" sk-dataset-created="ctrl.onDatasetCreatedInfoCarga(dataset)" sk-refresh-handler="ctrl.refreshHandlerInfoCarga(request)" sk-standalone>
+    <sk-dsfield-md name="UNDCARGA" description="Unidade Carga"></sk-dsfield-md>
+    <sk-dsfield-md name="MEDCARGA" description="Medida Carga"></sk-dsfield-md>
+    <sk-dsfield-md name="QTDCARGA" description="Qtde. Carga" ></sk-dsfield-md>
+</sk-dataset>
+<sk-dataset id="dsVPrestId" sk-dataset-created="ctrl.onDatasetCreatedValoresPorTipoFrete(dataset)" sk-refresh-handler="ctrl.refreshHandlerValoresPorTipoFrete(request)" sk-standalone>
+    <sk-dsfield-md name="NOME" description="Tipo de Frete"></sk-dsfield-md>
+    <sk-dsfield-md name="COMP" description="Valor Tipo Frete" user-type="F"></sk-dsfield-md>
+</sk-dataset>
+<sk-dataset id="dsXmlViewFinanceiroId" sk-dataset-created="ctrl.onDatasetCreatedFinanceiro(dataset)" sk-refresh-handler="ctrl.refreshHandlerFin(request)" sk-standalone>
+    <sk-dsfield-md name="NUMNOTA" description="Nro.Faturamento"></sk-dsfield-md>
+    <sk-dsfield-md name="VLRNOTA" description="Valor Faturamento"></sk-dsfield-md>
+    <sk-dsfield-md name="VLRLIQ" description="Valor Líquido"></sk-dsfield-md>
+    <sk-dsfield-md name="NUMDUPL" description="Nro. Duplicata"></sk-dsfield-md>
+    <sk-dsfield-md name="DTVENC" description="Dt. Vencimento"></sk-dsfield-md>
+    <sk-dsfield-md name="VLRDESDOB" description="Valor Parcela"></sk-dsfield-md>
+</sk-dataset>
+<sk-dataset id="dssNFVinculadas" entity-name="AD_VWNFVINCTESC" metadata-interceptor="ctrl.interceptMetadataNFVinc" sk-dataset-created="ctrl.onDatasetCreatedNFVinculadas(dataset)" sk-standalone>
+    <sk-field pattern="*"></sk-field>
+</sk-dataset>
+<sk-dataset id="dsFaturaFreteLanc" entity-name="AD_FATFRETELANC" sk-dataset-created="ctrl.onDatasetCreatedFreteLanc(dataset)" sk-standalone>
+    <sk-field pattern="*"></sk-field>
+</sk-dataset>
+<sk-hbox sk-margin-bottom="5px" layout-padding>
+    <sk-vbox flex="33">
+        <sk-vbox>
+            <label style="font-weight: bold; font-size: 14;">Emitente</label>
+        </sk-vbox>
+        <sk-simple-form sk-columns="1" sk-in-line="true" layout-top-padding>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.nome">
+                <sk-text-input sk-value="ctrl.emit.xNome" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.cnpj">
+                <sk-text-input sk-value="ctrl.emit.CNPJ" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.logradouro">
+                <sk-text-input sk-value="ctrl.emit.enderEmit.xLgr" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.nro">
+                <sk-text-input sk-value="ctrl.emit.enderEmit.nro" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.bairro">
+                <sk-text-input sk-value="ctrl.emit.enderEmit.xBairro" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.codMunicipio">
+                <sk-text-input sk-value="ctrl.emit.enderEmit.cMun" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.municipio">
+                <sk-text-input sk-value="ctrl.emit.enderEmit.xMun" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.uf">
+                <sk-text-input sk-value="ctrl.emit.enderEmit.UF" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.cep">
+                <sk-text-input sk-value="ctrl.emit.enderEmit.CEP" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.codPais">
+                <sk-text-input sk-value="ctrl.emit.enderEmit.cPais" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.pais">
+                <sk-text-input sk-value="ctrl.emit.enderEmit.xPais" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.fone">
+                <sk-text-input sk-value="ctrl.emit.enderEmit.fone" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+        </sk-simple-form>
+    </sk-vbox>
+    <sk-vbox flex="33">
+        <sk-vbox>
+            <label style="font-weight: bold; font-size: 14;">Destinatário</label>
+        </sk-vbox>
+        <sk-simple-form sk-columns="1" sk-in-line="true" layout-top-padding>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.nome">
+                <sk-text-input sk-value="ctrl.dest.xNome" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.cnpj">
+                <sk-text-input sk-value="ctrl.dest.CNPJ" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.logradouro">
+                <sk-text-input sk-value="ctrl.dest.enderDest.xLgr" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.nro">
+                <sk-text-input sk-value="ctrl.dest.enderDest.nro" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.bairro">
+                <sk-text-input sk-value="ctrl.dest.enderDest.xBairro" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.codMunicipio">
+                <sk-text-input sk-value="ctrl.dest.enderDest.cMun" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.municipio">
+                <sk-text-input sk-value="ctrl.dest.enderDest.xMun" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.uf">
+                <sk-text-input sk-value="ctrl.dest.enderDest.UF" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.cep">
+                <sk-text-input sk-value="ctrl.dest.enderDest.CEP" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.codPais">
+                <sk-text-input sk-value="ctrl.dest.enderDest.cPais" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.pais">
+                <sk-text-input sk-value="ctrl.dest.enderDest.xPais" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.fone">
+                <sk-text-input sk-value="ctrl.dest.enderDest.fone" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+        </sk-simple-form>
+    </sk-vbox>
+    <sk-vbox flex="34">
+        <sk-vbox>
+            <label style="font-weight: bold; font-size: 14;">Tomador</label>
+        </sk-vbox>
+        <sk-simple-form sk-columns="1" sk-in-line="true" layout-top-padding>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.nome">
+                <sk-text-input sk-value="ctrl.rem.xNome" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.cnpj">
+                <sk-text-input sk-value="ctrl.rem.CNPJ" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.logradouro">
+                <sk-text-input sk-value="ctrl.rem.enderReme.xLgr" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.nro">
+                <sk-text-input sk-value="ctrl.rem.enderReme.nro" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.bairro">
+                <sk-text-input sk-value="ctrl.rem.enderReme.xBairro" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.codMunicipio">
+                <sk-text-input sk-value="ctrl.rem.enderReme.cMun" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.municipio">
+                <sk-text-input sk-value="ctrl.rem.enderReme.xMun" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.uf">
+                <sk-text-input sk-value="ctrl.rem.enderReme.UF" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.cep">
+                <sk-text-input sk-value="ctrl.rem.enderReme.CEP" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.codPais">
+                <sk-text-input sk-value="ctrl.rem.enderReme.cPais" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.pais">
+                <sk-text-input sk-value="ctrl.rem.enderReme.xPais" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+            <sk-simple-item flex sk-label="definicoes.EntradaCTe.fone">
+                <sk-text-input sk-value="ctrl.rem.enderReme.fone" sk-enabled="false"></sk-text-input>
+            </sk-simple-item>
+        </sk-simple-form>
+    </sk-vbox>
+</sk-hbox>
+<sk-divider></sk-divider>
+<sk-vbox layout-padding sk-height="100%">
+    <sk-tabnavigator sk-selected-index="ctrl.selectedIndex">
+        <sk-tabnavigator-item>Geral</sk-tabnavigator-item>
+        <sk-tabnavigator-item>Info. Carga</sk-tabnavigator-item>
+        <sk-tabnavigator-item>Valores por Tipo Frete</sk-tabnavigator-item>
+        <sk-tabnavigator-item>Impostos</sk-tabnavigator-item>
+        <sk-tabnavigator-item>Observação</sk-tabnavigator-item>
+        <sk-tabnavigator-item>Notas Vinculadas</sk-tabnavigator-item>
+        <sk-tabnavigator-item ng-if="ctrl.isClickXMLRecebido">Fatura do Frete</sk-tabnavigator-item>
+    </sk-tabnavigator>
+    <sk-viewstack sk-selected-index="ctrl.selectedIndex" flex>
+        <!--Aba Geral-->
+        <sk-viewstack-content layout="column" sk-height="100%">
+            <sk-vbox flex>
+                <sk-simple-form sk-columns="1" sk-in-line="true" layout-top-padding>
+                    <sk-simple-item flex sk-label="definicoes.EntradaCTe.chaveCte">
+                        <sk-text-input sk-value="ctrl.geral.CHAVECTE" sk-enabled="false" sk-width="340px"></sk-text-input>
+                    </sk-simple-item>
+                    <sk-simple-item flex sk-label="definicoes.EntradaCTe.dataHoraEmissao">
+                        <sk-text-input sk-value="ctrl.geral.DHEMISS" sk-enabled="false" sk-width="150px"></sk-text-input>
+                    </sk-simple-item>
+                    <sk-simple-item flex sk-label="definicoes.EntradaCTe.dataHoraImportacao">
+                        <sk-text-input sk-value="ctrl.geral.DHIMPORT" sk-enabled="false" sk-width="150px"></sk-text-input>
+                    </sk-simple-item>
+                    <sk-simple-item flex sk-label="definicoes.EntradaCTe.valorCTe">
+                        <sk-number-input sk-value="ctrl.geral.VLRCTE" sk-precision="2" sk-enabled="false" sk-width="100px"></sk-number-input>
+                    </sk-simple-item>
+                    <sk-simple-item flex sk-label="definicoes.EntradaCTe.valorTotalCarga">
+                        <sk-number-input sk-value="ctrl.geral.VLRTOTCARGA" sk-precision="2" sk-enabled="false" sk-width="100px"></sk-number-input>
+                    </sk-simple-item>
+                </sk-simple-form>
+            </sk-vbox>
+        </sk-viewstack-content>
+        <!--Aba Info Carga-->
+        <sk-viewstack-content layout="column" sk-height="100%">
+            <sk-double-face-panel sk-dataset="ctrl.dsInfoCarga" layout flex sk-default-face-index="GRID_FACE">
+                <sk-top-bar layout-padding flex>
+                    <sk-grid-printer sk-grid-controller="ctrl.dgInfoCarga"></sk-grid-printer>
+                    <sk-navigator dataset="ctrl.dsInfoCarga" 
+                        sk-show-add-button="false"
+                        sk-show-refresh-button="false"
+                        sk-show-remove-button="false"
+                        sk-show-save-button="false"
+                        sk-show-copy-button="false">
+                    </sk-navigator>
+                    <sk-grid-config sk-config-name="{{ctrl.gridConfigInfoCarga}}"></sk-grid-config>
+                    <sk-hbox flex layout-align="end">
+                        <sk-rows-counter sk-dataset="ctrl.dsInfoCarga"></sk-rows-counter>
+                    </sk-hbox>
+                </sk-top-bar>
+                <sk-face-one layout>
+                    <sk-vbox flex>
+                        <sk-simple-form sk-columns="1" sk-in-line="true" layout-top-padding>
+                            <sk-simple-item flex sk-label="definicoes.EntradaCTe.unidadeCarga">
+                                <sk-text-input sk-dataset="ctrl.dsInfoCarga" sk-field-name="UNDCARGA" sk-enabled="false" sk-width="40px"></sk-text-input>
+                            </sk-simple-item>
+                            <sk-simple-item flex sk-label="definicoes.EntradaCTe.medidaCarga">
+                                <sk-text-input sk-dataset="ctrl.dsInfoCarga" sk-field-name="MEDCARGA" sk-enabled="false" sk-width="200px"></sk-text-input>
+                            </sk-simple-item>
+                            <sk-simple-item flex sk-label="definicoes.EntradaCTe.qtdeCarga">
+                                <sk-number-input sk-dataset="ctrl.dsInfoCarga" sk-precision="4" sk-field-name="QTDCARGA" sk-enabled="false" sk-width="100px"></sk-number-input>
+                            </sk-simple-item>
+                        </sk-simple-form>
+                    </sk-vbox>
+                </sk-face-one>
+                <sk-face-two layout style="min-height: 300px;">
+                    <sk-datagrid id="gridInfoCarga" 
+                        sk-dataset="ctrl.dsInfoCarga"
+                        sk-on-datagrid-loaded="ctrl.onDatagridInfoCarga(datagrid)"
+                        sk-allow-multiple-selection="false"
+                        sk-config-name="{{ctrl.gridConfigInfoCarga}}"
+                        sk-editable="false"
+                        sk-focus-to-after-refresh="false"
+                        sk-disable-tour="true">
+                    </sk-datagrid>
+                </sk-face-two>
+            </sk-double-face-panel>
+        </sk-viewstack-content>
+        <!--Aba Valores por Tipo Frete-->
+        <sk-viewstack-content layout="column" sk-height="100%">
+            <sk-double-face-panel sk-dataset="ctrl.dsVPrest" layout flex sk-default-face-index="GRID_FACE">
+                <sk-top-bar layout-padding flex>
+                    <sk-grid-printer sk-grid-controller="ctrl.dgVPrest"></sk-grid-printer>
+                    <sk-navigator dataset="ctrl.dsVPrest" 
+                        sk-show-add-button="false"
+                        sk-show-refresh-button="false"
+                        sk-show-remove-button="false"
+                        sk-show-save-button="false"
+                        sk-show-copy-button="false">
+                    </sk-navigator>
+                    <sk-grid-config sk-config-name="{{ctrl.gridConfigValTipoFrete}}"></sk-grid-config>
+                    <sk-hbox flex layout-align="end">
+                        <sk-rows-counter sk-dataset="ctrl.dsVPrest"></sk-rows-counter>
+                    </sk-hbox>
+                </sk-top-bar>
+                <sk-face-one layout>
+                    <sk-vbox flex>
+                        <sk-simple-form sk-columns="1" sk-in-line="true" layout-top-padding>
+                            <sk-simple-item flex sk-label="definicoes.EntradaCTe.tipoFrete">
+                                <sk-text-input sk-dataset="ctrl.dsVPrest" sk-field-name="NOME" sk-enabled="false" sk-width="40px"></sk-text-input>
+                            </sk-simple-item>
+                            <sk-simple-item flex sk-label="definicoes.EntradaCTe.valorTipoFrete">
+                                <sk-number-input sk-dataset="ctrl.dsVPrest" sk-precision="2" sk-field-name="COMP" sk-enabled="false" sk-width="100px"></sk-number-input>
+                            </sk-simple-item>
+                        </sk-simple-form>
+                    </sk-vbox>
+                </sk-face-one>
+                <sk-face-two layout style="min-height: 300px;">
+                    <sk-datagrid id="gridValoresPorTipoDeFrete" 
+                        sk-dataset="ctrl.dsVPrest"
+                        sk-on-datagrid-loaded="ctrl.onDatagridValoresPorTipoFrete(datagrid)"
+                        sk-allow-multiple-selection="false"
+                        sk-config-name="{{ctrl.gridConfigValTipoFrete}}"
+                        sk-editable="false"
+                        sk-focus-to-after-refresh="false"
+                        sk-disable-tour="true">
+                    </sk-datagrid>
+                </sk-face-two>
+            </sk-double-face-panel>
+        </sk-viewstack-content>
+        <!--Aba Impostos-->
+        <sk-viewstack-content layout="column" sk-height="100%">
+            <sk-simple-form sk-columns="1" sk-in-line="true" layout-top-padding>
+                <sk-simple-item flex sk-label="definicoes.EntradaCTe.cst">
+                    <sk-text-input sk-value="ctrl.impostos.icms.CST" sk-enabled="false" sk-width="30px"></sk-text-input>
+                </sk-simple-item>
+                <sk-simple-item flex sk-label="definicoes.EntradaCTe.baseICMS">
+                    <sk-number-input sk-value="ctrl.impostos.icms.BASEICMS" sk-precision="2" sk-enabled="false" sk-width="100px"></sk-number-input>
+                </sk-simple-item>
+                <sk-simple-item flex sk-label="definicoes.EntradaCTe.aliquotaICMS">
+                    <sk-number-input sk-value="ctrl.impostos.icms.ALIQICMS" sk-precision="2" sk-enabled="false" sk-width="100px"></sk-number-input>
+                </sk-simple-item>
+                <sk-simple-item flex sk-label="definicoes.EntradaCTe.valorICMS">
+                    <sk-number-input sk-value="ctrl.impostos.icms.VLRICMS" sk-precision="2" sk-enabled="false" sk-width="100px"></sk-number-input>
+                </sk-simple-item>
+                <sk-simple-item flex sk-label="definicoes.EntradaCTe.totalImp">
+                    <sk-number-input sk-value="ctrl.impostos.icms.TOTIMP" sk-precision="2" sk-enabled="false" sk-width="100px"></sk-number-input>
+                </sk-simple-item>
+            </sk-simple-form>
+        </sk-viewstack-content>
+        <!--Aba Observacao-->
+        <sk-viewstack-content layout="column" sk-height="100%">
+            <sk-simple-form sk-columns="1" sk-in-line="true" layout-top-padding>
+                <sk-simple-item flex sk-label="definicoes.EntradaCTe.observacao">
+                    <sk-text-area sk-value="ctrl.obsElem.obs" sk-enabled="false"></sk-text-area>
+                </sk-simple-item>
+            </sk-simple-form>
+        </sk-viewstack-content>
+        <!--Aba Notas Vinculadas-->
+        <sk-viewstack-content layout="column" sk-height="100%">
+            <sk-vbox layout-padding flex>
+                <sk-hbox layout-padding>
+                    <sk-grid-printer sk-grid-controller="ctrl.dgNFVinculadas"></sk-grid-printer>
+                    <sk-navigator dataset="ctrl.dsNFVinculadas"></sk-navigator>
+                    <sk-grid-config sk-config-name="{{ctrl.gridConfigNFVinculadas}}"></sk-grid-config>
+                    <sk-hbox flex layout-align="end">
+                        <sk-rows-counter sk-dataset="ctrl.dsNFVinculadas"></sk-rows-counter>
+                    </sk-hbox>
+                </sk-hbox>
+                <sk-vbox style="min-height: 300px;">
+                    <sk-datagrid id="gridNFVinculadas" 
+                        sk-dataset="ctrl.dsNFVinculadas"
+                        sk-on-datagrid-loaded="ctrl.onDatagridNFVinculadas(datagrid)"
+                        sk-allow-multiple-selection="false"
+                        sk-grid-config="{{ctrl.gridConfigNFVinculadas}}"
+                        sk-editable="false"
+                        sk-focus-to-after-refresh="false"
+                        sk-disable-tour="true">
+                    </sk-datagrid>
+                </sk-vbox>
+            </sk-vbox>
+        </sk-viewstack-content>
+        <!--Fatura do Frete-->
+        <sk-viewstack-content layout="column" sk-height="100%" ng-if="ctrl.isClickXMLRecebido">
+            <sk-vbox layout-padding flex>
+                <sk-form 
+                    id                  = "formFretelanc"
+                    sk-dataset          = "ctrl.dsFatFreteLanc"
+                    sk-height           = "100%"
+                    sk-width            = "100%"
+                    sk-padding-top      = "0.3%"
+                    sk-columns          = "1"
+                    sk-inline           = "true"
+                    sk-form-interceptor = "ctrl"
+                    class               = "compact-components"
+                    flex>
+                </sk-form>
+                <!--sk-hbox layout-padding>
+                    <sk-grid-printer sk-grid-controller="ctrl.dgFatFreteLanc"></sk-grid-printer>
+                    <sk-navigator 
+                        dataset="ctrl.dsFatFreteLanc"
+                        sk-show-crud="false"
+                        sk-show-add-button="false"
+                        sk-show-refresh-button="true"
+                        sk-show-remove-button="false"
+                        sk-show-save-button="false"
+                        sk-show-copy-button="false"
+                    ></sk-navigator>
+                    <sk-grid-config sk-config-name="{{ctrl.gridConfigFatFreteLanc}}"></sk-grid-config>
+                    <sk-hbox flex layout-align="end">
+                        <sk-rows-counter sk-dataset="ctrl.dsFatFreteLanc"></sk-rows-counter>
+                    </sk-hbox>
+                </sk-hbox>
+                <sk-vbox style="min-height: 300px;">
+                    <sk-datagrid id="gridFatFreteLanc" 
+                        sk-dataset="ctrl.dsFatFreteLanc"
+                        sk-on-datagrid-loaded="ctrl.onDatagridFatFreteLanc(datagrid)"
+                        sk-allow-multiple-selection="false"
+                        sk-grid-config="{{ctrl.gridConfigFatFreteLanc}}"
+                        sk-editable="false"
+                        sk-focus-to-after-refresh="false"
+                        sk-disable-tour="true">
+                    </sk-datagrid>
+                </sk-vbox-->
+            </sk-vbox>
+        </sk-viewstack-content>
+    </sk-viewstack>
+</sk-vbox>

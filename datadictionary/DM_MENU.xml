@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<metadados xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+           xsi:noNamespaceSchemaLocation="../.gradle/metadados.xsd">
+
+    <nativeFolder name="CONFIGURACOES_ROTINA">
+        <folder id="extensoes" description="Extensões">
+            <folder id="social" description="Social" >
+                    <ui id="extensoes.social.entradacte" url="/$ctx/EntradaCTe.xhtml5" description="Entrada de CTE - (Novo)"/>
+            </folder>
+        </folder>
+    </nativeFolder>
+
+</metadados>

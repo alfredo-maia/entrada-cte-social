@@ -1,0 +1,52 @@
+<sk-dataset id="dsAnexosCTeId" entity-name="AD_VWANEXOSCTE" sk-dataset-created="ctrl.onDatasetCreated(dataset)" sk-standalone>
+    <sk-field pattern="*"></sk-field>
+</sk-dataset>
+<sk-vbox flex>
+    <sk-double-face-panel layout flex sk-default-face-index="GRID_FACE" id="dblFacePanelAnexo" creation-complete="ctrl.onDoubleFacePanelCreated(dblFacePanelAnexo)" sk-show-top-bar="false">
+        <sk-vbox>
+            <sk-hbox sk-margin-bottom="5px" sk-padding="5px" sk-width="100%" layout-align="start center" ng_show="dblFacePanelAnexo != null && dblFacePanelAnexo.getSelectedIndex() == 0">
+                <button id="bntSave" type="button" class="btn btn-default btn-sk-sm" ng-click="ctrl.salvar()" sk-i18n>
+                    <sk-icon font-icon="ok-2"></sk-icon>
+                </button>
+                <button id="bntCancel" type="button" class="btn btn-default" ng-click="ctrl.cancelar()" sk-i18n>
+                    {{'definicoes.EntradaCTe.cancelar' | translate}}
+                </button>
+            </sk-hbox>
+            <sk-hbox sk-margin-bottom="5px" sk-padding="5px" sk-width="100%" layout-align="start center" ng_show="dblFacePanelAnexo != null && dblFacePanelAnexo.getSelectedIndex() == 1">
+                <button id="bntAdd" type="button" class="btn btn-brand btn-sk-sm" ng-click="ctrl.adicionar()" sk-enabled="ctrl.podeAdicionar" ng-if="ctrl.podeAdicionar" sk-i18n>
+                    <sk-icon font-icon="plus"></sk-icon>
+                </button>
+                <button id="bntRemover" type="button" class="btn btn-default btn-sk-sm" ng-click="ctrl.remover()" sk-margin-left="5px" sk-enabled="ctrl.podeRemover" ng-if="ctrl.podeRemover" sk-i18n>
+                    <sk-icon font-icon="bin"></sk-icon>
+                </button>
+                <button id="bntVisualizar" type="button" default ng-click="ctrl.visualizar()" sk-margin-left="5px" sk-enabled="ctrl.podeVisualizar" ng-if="ctrl.podeVisualizar" sk-i18n>
+                    <sk-icon font-icon="eye-open"></sk-icon>
+                    {{'definicoes.EntradaCTe.visualizar' | translate}}
+                </button>
+            </sk-hbox>
+        </sk-vbox>
+        <sk-face-one layout>
+            <sk-simple-form sk-columns="1" sk-in-line="true">
+                <sk-simple-item sk-label="definicoes.EntradaCTe.descricao" sk-required="true" flex>
+                    <sk-text-area sk-value="ctrl.descricao"></sk-text-area>
+                </sk-simple-item>
+                <sk-simple-item sk-label="definicoes.EntradaCTe.arquivo" flex>
+                    <sk-file-input sk-file-key="{{::ctrl.chaveArquivo}}" sk-value="ctrl.anexoValue" sk-before-upload="ctrl.beforeUpload()" sk-upload-state="ctrl.onUploadFinished($state, $component)"></sk-file-input>
+                </sk-simple-item>
+            </sk-simple-form>
+        </sk-face-one>
+        <sk-face-two layout style="min-height: 200px;">
+            <sk-vbox flex>
+                <sk-datagrid id="gridAnexosCTe" 
+                    sk-dataset="ctrl.dsAnexosCTe"
+                    sk-on-datagrid-loaded="ctrl.onDatagridLoaded(datagrid)"
+                    sk-allow-multiple-selection="true"
+                    sk-editable="false"
+                    sk-disable-tour="true" 
+                    sk-focus-to-after-refresh="false"
+                    flex>
+                </sk-datagrid>
+            </sk-vbox>
+        </sk-face-two>
+    </sk-double-face-panel>
+</sk-vbox>

@@ -1,0 +1,230 @@
+<style>
+    #PopUpPreferenciasCTe sk-tab-item {
+        overflow-y: scroll;
+        padding-top: 16px;
+    }
+
+    #PopUpPreferenciasCTe sk-simple-item {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+    }
+
+    #PopUpPreferenciasCTe sk-combobox {
+        width: 400px;
+    }
+
+    #PopUpPreferenciasCTe sk-hbox {
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+    }
+
+    #PopUpPreferenciasCTe sk-help-tip {
+        margin-left: 4px;
+    }
+</style>
+<sk-vbox id="PopUpPreferenciasCTe" flex>
+    <sk-tab flex>
+        <sk-tab-item style="padding-top: 0px;" sk-i18n label="Comercial.ImportacaoXMLNotas.lblCteTerceiros">
+            <sk-vbox flex style="padding: 8px">
+                <sk-simple-form sk-width="100%" sk-in-line="true">
+
+                    <sk-simple-group sk-label="Comercial.ImportacaoXMLNotas.lblMovFinanceira">
+                        <sk-simple-item sk-required="ctrl._formTipOprequired" sk-label="Comercial.ImportacaoXMLNotas.lblTipOp">
+                            <sk-pesquisa-input sk-value="ctrl.codTipOp" sk-entity-name="TipoOperacao"
+                                sk-enviroment-criteria="ctrl.getCriteriaTipoOp()"></sk-pesquisa-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblTipOpCteOS">
+                            <sk-pesquisa-input sk-value="ctrl.codTipOpCteOS" sk-entity-name="TipoOperacao"
+                                sk-enviroment-criteria="ctrl.getCriteriaTipoOpCteOS()"></sk-pesquisa-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-required="true" sk-label="Comercial.ImportacaoXMLNotas.lblBanco">
+                            <sk-pesquisa-input sk-value="ctrl.codBanco" sk-entity-name="Banco"></sk-pesquisa-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-required="true" sk-label="Comercial.ImportacaoXMLNotas.lblNatureza">
+                            <sk-pesquisa-input sk-value="ctrl.codNat" sk-entity-name="Natureza"></sk-pesquisa-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-required="true" sk-label="Comercial.ImportacaoXMLNotas.lblTipTit">
+                            <sk-pesquisa-input sk-value="ctrl.codTipTit" sk-entity-name="TipoTitulo">
+                            </sk-pesquisa-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblCenterResult">
+                            <sk-pesquisa-input sk-value="ctrl.codCenterResult" sk-entity-name="CentroResultado">
+                            </sk-pesquisa-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblContaBancaria">
+                            <sk-pesquisa-input sk-value="ctrl.codBankAccount" sk-entity-name="ContaBancaria">
+                            </sk-pesquisa-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblProjeto">
+                            <sk-pesquisa-input sk-value="ctrl.codProject" sk-entity-name="Projeto"></sk-pesquisa-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblObtencaoCFOP">
+                            <sk-combobox sk-allow-null="false" sk-value="ctrl.comboObtencaoCFOP" sk-options="ctrl.optionsComboObtencaoCFOP">
+                            </sk-combobox>
+                        </sk-simple-item>
+                    </sk-simple-group>
+
+                    <sk-simple-group sk-label="Comercial.ImportacaoXMLNotas.lblCabecalhoCte">
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblImportaCabecalhoCte">
+                            <sk-switch sk-value="ctrl.importaCabCTe" sk-true-value="true" sk-false-value="false"
+                                sk-change="ctrl.habilitaCamposCabCTeTerceiros()">
+                            </sk-switch>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblTipoDeImportacao">
+                            <sk-hbox>
+                                <sk-combobox sk-allow-null="false" sk-enabled="ctrl.comboTipoImportacaoCabCteEnabled" sk-value="ctrl.comboTipoImportacaoCabCte"
+                                sk-options="ctrl.optionsComboTipoImportacaoCabCte"
+                                sk-change="ctrl.setEnableExigePedFrete()"
+                                ></sk-combobox>
+                                <sk-help-tip class="text-primary popup-help-tip" sk-i18n sk-text="Comercial.ImportacaoXMLNotas.helpTipoDeImportacao"></sk-help-tip>
+                            </sk-hbox>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="definicoes.EntradaCTe.lblTopCabecalhoCteEst">
+                            <sk-pesquisa-input sk-enabled="ctrl.codTipOperCabCTeEnabled" sk-value="ctrl.codTipOperCabCTe" sk-entity-name="TipoOperacao"
+                                sk-enviroment-criteria="ctrl.getCriteriaTipoOpCabCTeTerceiros()"></sk-pesquisa-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="definicoes.EntradaCTe.lblTopCabecalhoCteInter">
+                            <sk-pesquisa-input sk-enabled="ctrl.codTipOperCabCTeEnabled" sk-value="ctrl.codTipOperCabCTeInter" sk-entity-name="TipoOperacao"
+                                sk-enviroment-criteria="ctrl.getCriteriaTipoOpCabCTeTerceiros()"></sk-pesquisa-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblTipNegCabecalhoCte">
+                            <sk-pesquisa-input sk-enabled="ctrl.codTipNegCabCTeEnabled" sk-value="ctrl.codTipNegCabCTe" sk-entity-name="TipoNegociacao">
+                            </sk-pesquisa-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.servicoPadrao">
+                            <sk-pesquisa-input sk-enabled="ctrl.codServCabCTeEnabled"  sk-value="ctrl.codServCabCTe" sk-entity-name="Servico">
+                            </sk-pesquisa-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblBuscaPedFrete">
+                            <sk-combobox sk-allow-null="false" sk-enabled="ctrl.comboBuscaPedFreteEnabled" sk-value="ctrl.comboBuscaPedFrete" sk-options="ctrl.optionsComboBuscaPedFrete">
+                            </sk-combobox>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblCenterResult">
+                            <sk-combobox sk-allow-null="false" sk-enabled="ctrl.comboCodCenCusCabCTeEnabled" sk-value="ctrl.comboCodCenCusCabCTe"
+                                sk-options="ctrl.optionsComboCodCenCusCabCTe"></sk-combobox>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblNatureza">
+                            <sk-combobox sk-allow-null="false" sk-enabled="ctrl.comboCodNatCabCTeEnabled" sk-value="ctrl.comboCodNatCabCTe" sk-options="ctrl.optionsComboCodNatCabCTe">
+                            </sk-combobox>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblProjeto">
+                            <sk-combobox sk-allow-null="false" sk-enabled="ctrl.comboCodProjCabCTeEnabled" sk-value="ctrl.comboCodProjCabCTe" sk-options="ctrl.optionsComboCodProjCabCTe">
+                            </sk-combobox>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblCopiaRateioPedidoFrete">
+                            <sk-switch sk-enabled="ctrl.copiaRateioPedFreteEnabled" sk-value="ctrl.copiaRateioPedFrete" sk-true-value="true" sk-false-value="false">
+                            </sk-switch>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblCopiaCompradorPedidoFrete">
+                            <sk-switch sk-enabled="ctrl.copiaCompradorPedFreteEnabled" sk-value="ctrl.copiaCompradorPedFrete" sk-true-value="true"
+                                sk-false-value="false">
+                            </sk-switch>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblCopiaCotacaoPedidoFrete">
+                            <sk-switch sk-enabled="ctrl.copiaCotacaoPedFreteEnabled"  sk-value="ctrl.copiaCotacaoPedFrete" sk-true-value="true" sk-false-value="false">
+                            </sk-switch>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblCopiaObsPedidoFrete">
+                            <sk-switch sk-enabled="ctrl.copiaObsPedFreteEnabled" sk-value="ctrl.copiaObsPedFrete" sk-true-value="true" sk-false-value="false">
+                            </sk-switch>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblCopiaObsItemPedidoFrete">
+                            <sk-switch sk-enabled="ctrl.copiaObsItemPedFreteEnabled" sk-value="ctrl.copiaObsItemPedFrete" sk-true-value="true" sk-false-value="false">
+                            </sk-switch>
+                        </sk-simple-item>
+                    </sk-simple-group>
+
+                    <sk-simple-group sk-label="Comercial.ImportacaoXMLNotas.lblExigeVinculo">
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblExigeVinculoNota">
+                            <sk-combobox sk-allow-null="false" sk-value="ctrl.comboExigeVinculoNota"
+                                sk-options="ctrl.optionsComboExigeVinculoNota"
+                                sk-change="ctrl.setEnableExigePedFrete()"></sk-combobox>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblExigePedFrete">
+                            <sk-switch sk-enabled="ctrl.exigePedFreteEnabled" sk-value="ctrl.exigePedFrete" sk-true-value="true" sk-false-value="false">
+                            </sk-switch>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblExigeCteComplementado">
+                            <sk-switch sk-value="ctrl.exigeCteComplementado" sk-true-value="true"
+                                sk-false-value="false">
+                            </sk-switch>
+                        </sk-simple-item>
+                        <sk-simple-item
+                            sk-label="Comercial.ImportacaoXMLNotas.lblPermiteVinculoNotaNaoReferenciadaNoCte">
+                            <sk-switch sk-enabled="ctrl.vinculaNotaNaoEletronicaEnabled" sk-value="ctrl.vinculaNotaNaoEletronica" sk-true-value="true"
+                                sk-false-value="false">
+                            </sk-switch>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblVincularCTeComplOrigem">
+                            <sk-hbox>
+                                <sk-switch sk-value="ctrl.vincularCTeComplOrigem" sk-true-value="true"
+                                    sk-false-value="false">
+                                </sk-switch>
+                                <sk-help-tip class="text-primary popup-help-tip" sk-i18n
+                                    sk-text="Comercial.ImportacaoXMLNotas.helpVincularCTeComplOrigem"></sk-help-tip>
+                            </sk-hbox>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="Aceitar Entrada de CTE com NFE não encontrada no sistema">
+                            <sk-switch sk-value="ctrl.aceitaEntradaCTeComNFeNaoEncontrada" sk-true-value="true"
+                                sk-false-value="false">
+                            </sk-switch>
+                        </sk-simple-item>
+                    </sk-simple-group>
+
+                    <sk-simple-group sk-label="Comercial.ImportacaoXMLNotas.lblCriterioRateio">
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblTipo">
+                            <sk-combobox sk-allow-null="false" sk-value="ctrl.comboCriterioRateio"
+                                sk-options="ctrl.optionsComboCriterioRateio"></sk-combobox>
+                        </sk-simple-item>
+                    </sk-simple-group>
+
+                    <sk-simple-group sk-label="Comercial.ImportacaoXMLNotas.lblTolerancia">
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblPercentual">
+                            <sk-number-input sk-value="ctrl.tolerancia" sk-precision="2">
+                        </sk-simple-item>
+                    </sk-simple-group>
+
+                    <sk-simple-group sk-label="Comercial.ImportacaoXMLNotas.lblVincPrioriChaveDuplic">
+                        <sk-simple-item sk-label="Comercial.ImportacaoXMLNotas.lblVincPriori">
+                            <sk-combobox sk-allow-null="false" sk-value="ctrl.comboMovPrioriVinChaveDuplic"
+                                sk-options="ctrl.optionsComboMovPrioriVinChaveDuplic"></sk-combobox>
+                        </sk-simple-item>
+                    </sk-simple-group>
+
+                    <sk-simple-group sk-label="definicoes.EntradaCTe.lblDadosFaturaFrete">
+                        <sk-simple-item sk-required="true" sk-label="definicoes.EntradaCTe.lblEmpresa">
+                            <sk-pesquisa-input sk-value="ctrl.codEmpFatura" sk-entity-name="Empresa"></sk-pesquisa-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-required="true" sk-label="definicoes.EntradaCTe.lblTipoOperacaoFatura">
+                            <sk-pesquisa-input sk-value="ctrl.codTipOperFatura" sk-entity-name="TipoOperacao" sk-enviroment-criteria="ctrl.getCriteriaTipoOperacaoFatura()"></sk-pesquisa-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-required="true" sk-label="definicoes.EntradaCTe.lblBanco">
+                            <sk-pesquisa-input sk-value="ctrl.codBcoFatura" sk-entity-name="Banco"></sk-pesquisa-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-required="true" sk-label="definicoes.EntradaCTe.lblContaBancaria">
+                            <sk-pesquisa-input sk-value="ctrl.codCtaBcoIntFatura" sk-entity-name="ContaBancaria"></sk-pesquisa-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-required="true" sk-label="definicoes.EntradaCTe.lblTipoDeTitulo">
+                            <sk-pesquisa-input sk-value="ctrl.codTipTitFatura" sk-entity-name="TipoTitulo"></sk-pesquisa-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-required="true" sk-label="definicoes.EntradaCTe.lblNatureza">
+                            <sk-pesquisa-input sk-value="ctrl.codNatFatura" sk-entity-name="Natureza"></sk-pesquisa-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-required="true" sk-label="definicoes.EntradaCTe.lblCentroDeResultado">
+                            <sk-pesquisa-input sk-value="ctrl.codCenCusFatura" sk-entity-name="CentroResultado"></sk-pesquisa-input>
+                        </sk-simple-item>
+                    </sk-simple-group>
+
+                    <sk-simple-group sk-label="definicoes.EntradaCTe.lblOutros">
+                        <sk-simple-item sk-label="definicoes.EntradaCTe.lblVlrDiffEntreFreteCalc">
+                            <sk-number-input sk-value="ctrl.vlrToleranciaDiffFreteCalc" sk-precision="2">
+                        </sk-simple-item>
+                    </sk-simple-group>
+
+                </sk-simple-form>
+            </sk-vbox>
+        </sk-tab-item>
+    </sk-tab>
+</sk-vbox>

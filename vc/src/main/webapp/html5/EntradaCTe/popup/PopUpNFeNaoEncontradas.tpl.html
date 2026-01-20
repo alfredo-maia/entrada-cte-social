@@ -1,0 +1,73 @@
+<sk-dataset id="dsChaveAcessoId" sk-dataset-created="ctrl.onDatasetCreated(dataset)" sk-refresh-handler="ctrl.refreshHandler(request)" sk-standalone>
+    <sk-dsfield-md name="MSG" description="Mensagem" visible="false"></sk-dsfield-md>
+    <sk-dsfield-md name="CHAVENFE" description="Chave NFe"></sk-dsfield-md>
+    <sk-dsfield-md name="CNPJ" description="CNPJ"></sk-dsfield-md>
+    <sk-dsfield-md name="NUMNOTA" description="Nro. Nota"></sk-dsfield-md>
+    <sk-dsfield-md name="CODPARC" description="Parceiro"></sk-dsfield-md>
+    <sk-dsfield-md name="RAZAOSOCIAL" description="Razão Social"></sk-dsfield-md>
+</sk-dataset>
+<sk-vbox sk-layout-padding flex>
+    <span class="text-bold" sk-font-size="15px" layout layout-align="center center">{{ctrl.msg}}</span>
+    <span class="text-bold" sk-font-size="14px" layout layout-align="center center" sk-margin-top="10px">Qual ação deseja realizar?</span>
+    <sk-vbox sk-margin-top="10px">
+        <sk-radio-input
+            sk-value="ctrl.inputValue"
+            sk-option="C"
+            sk-name="groupOpt">
+            Continuar o Lançamento do CTE
+        </sk-radio-input>
+        <sk-radio-input
+            sk-value="ctrl.inputValue"
+            sk-option="D"
+            sk-name="groupOpt">
+            Desconsiderar o CTE Lido
+        </sk-radio-input>
+    </sk-vbox>
+    <sk-vbox sk-margin-top="10px" flex>
+        <sk-double-face-panel layout flex sk-default-face-index="GRID_FACE">
+            <sk-top-bar layout-padding flex>
+                <sk-grid-config sk-config-name="{{ctrl.gridConfigNFNotExists}}"></sk-grid-config>
+                <sk-hbox flex layout-align="end">
+                    <sk-rows-counter sk-dataset="ctrl.dsChavesAcesso"></sk-rows-counter>
+                </sk-hbox>
+            </sk-top-bar>
+            <sk-face-one layout>
+                <sk-vbox flex layout-top-padding> 
+                    <sk-simple-form sk-columns="1" sk-in-line="true">
+                        <!--sk-simple-item sk-label="hnzentradascte.EntradaCTe.mensagem" sflex>
+                            <sk-text-area sk-dataset="ctrl.dsChavesAcesso" sk-field-name="MSG" sk-enabled="false"></sk-text-area>
+                        </sk-simple-item-->
+                        <sk-simple-item sk-label="definicoes.EntradaCTe.chaveNfe" flex>
+                            <sk-text-input sk-dataset="ctrl.dsChavesAcesso" sk-field-name="CHAVENFE" sk-enabled="false"></sk-text-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="definicoes.EntradaCTe.cnpj" flex>
+                            <sk-text-input sk-dataset="ctrl.dsChavesAcesso" sk-field-name="CNPJ" sk-enabled="false" sk-width="150px"></sk-text-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="definicoes.EntradaCTe.nroNota" flex>
+                            <sk-number-input sk-dataset="ctrl.dsChavesAcesso" sk-field-name="NUMNOTA" sk-precision="0" sk-enabled="false" sk-width="100px"></sk-number-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="definicoes.EntradaCTe.parceiro" flex>
+                            <sk-number-input sk-dataset="ctrl.dsChavesAcesso" sk-field-name="CODPARC" sk-precision="0" sk-enabled="false" sk-width="100px"></sk-number-input>
+                        </sk-simple-item>
+                        <sk-simple-item sk-label="definicoes.EntradaCTe.razaoSocial" flex>
+                            <sk-text-input sk-dataset="ctrl.dsChavesAcesso" sk-field-name="RAZAOSOCIAL" sk-enabled="false"></sk-text-input>
+                        </sk-simple-item>
+                    </sk-simple-form>
+                </sk-vbox>
+            </sk-face-one>
+            <sk-face-two layout style="min-height: 200px;">
+                <sk-datagrid id="gridChaveAcesso" 
+                    sk-dataset="ctrl.dsChavesAcesso"
+                    sk-datagrid-interceptor="ctrl"
+                    sk-on-datagrid-loaded="ctrl.onDatagridLoaded(datagrid)"
+                    sk-allow-multiple-selection="false"
+                    sk-config-name="{{ctrl.gridConfigNFNotExists}}"
+                    sk-editable="false"
+                    sk-disable-tour="true" 
+                    sk-focus-to-after-refresh="false"
+                    flex>
+                </sk-datagrid>
+            </sk-face-two>
+        </sk-double-face-panel>
+    </sk-vbox>
+</sk-vbox>

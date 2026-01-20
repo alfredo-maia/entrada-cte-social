@@ -1,0 +1,17 @@
+
+
+def path1 = 'C:\\Users\\Alfredo\\OneDrive\\Documentos\\Fontes\\libs\\ejb'
+def path2 = 'C:\\Users\\Alfredo\\OneDrive\\Documentos\\Fontes\\libs\\lib'
+
+dependencies {
+
+
+    compileOnly 'org.projectlombok:lombok:1.18.24'
+    annotationProcessor 'org.projectlombok:lombok:1.18.24'
+    compileOnly fileTree(dir: path1, include: '*.jar')
+    compileOnly fileTree(dir: path2, include: '*.jar')
+
+}
+test {
+    useJUnitPlatform()
+}

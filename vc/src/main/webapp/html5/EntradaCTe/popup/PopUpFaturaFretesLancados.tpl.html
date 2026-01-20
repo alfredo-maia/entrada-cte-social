@@ -1,0 +1,49 @@
+<sk-vbox flex>
+    <sk-simple-form sk-columns="1" sk-in-line="true">
+        <sk-simple-item sk-label="definicoes.EntradaCTe.prazoPgtoTransp" flex>
+            <sk-text-input sk-value="ctrl.prazoPgtoTransp" sk-enabled="false"></sk-text-input>
+        </sk-simple-item>
+        <sk-simple-item sk-label="definicoes.EntradaCTe.maxDtVenc" flex>
+            <sk-text-input sk-value="ctrl.maxDtVenc" sk-enabled="false"></sk-text-input>
+        </sk-simple-item>
+        <sk-simple-item sk-label="definicoes.EntradaCTe.dataMinVencFaturaCTe" flex>
+            <sk-text-input sk-value="ctrl.minDtVenc" sk-enabled="false"></sk-text-input>
+        </sk-simple-item>
+        <sk-simple-item sk-label="definicoes.EntradaCTe.dtEmissao" sk-required="true" flex>
+            <sk-date-input sk-value="ctrl.dtEmissao" sk-width="100px"></sk-date-input>
+        </sk-simple-item>
+        <sk-simple-item sk-label="definicoes.EntradaCTe.dtVencimento" sk-required="true" flex>
+            <sk-date-input sk-value="ctrl.dtVencimento" sk-width="100px"></sk-date-input>
+        </sk-simple-item>
+        <sk-simple-item sk-label="definicoes.EntradaCTe.nroFatura" sk-required="true" flex>
+            <sk-text-input sk-value="ctrl.nroFatura"></sk-text-input>
+        </sk-simple-item>
+        <sk-simple-item sk-label="definicoes.EntradaCTe.banco" sk-required="true" flex>
+            <sk-pesquisa-input sk-value="ctrl.pesqBanco" sk-entity-name="Banco"></sk-pesquisa-input>
+        </sk-simple-item>
+        <sk-simple-item sk-label="definicoes.EntradaCTe.vlrTotalCteLancado" flex>
+            <sk-number-input sk-value="ctrl.vlrTotalCteLancado" sk-precision="2" sk-enabled="false" sk-width="100px"></sk-number-input>
+        </sk-simple-item>
+        <sk-simple-item sk-label="definicoes.EntradaCTe.vlrTotalTabelaCteLancado" flex>
+            <sk-number-input sk-value="ctrl.vlrTotalTabelaCteLancado" sk-precision="2" sk-enabled="false" sk-width="100px"></sk-number-input>
+        </sk-simple-item>
+        <sk-simple-item sk-label="definicoes.EntradaCTe.diferencaCobradaMaior" flex>
+            <sk-number-input sk-value="ctrl.diferencaCobradaMaior" sk-precision="2" sk-enabled="false" sk-width="100px"></sk-number-input>
+        </sk-simple-item>
+        <sk-simple-item sk-label="definicoes.EntradaCTe.valorFatura" sk-required="true" flex>
+            <sk-number-input sk-value="ctrl.valorFatura" sk-precision="2" sk-width="100px" ></sk-number-input>
+        </sk-simple-item>
+        <sk-simple-item sk-label="definicoes.EntradaCTe.desconto" flex>
+            <sk-number-input sk-value="ctrl.desconto" sk-precision="2" sk-width="100px"></sk-number-input>
+        </sk-simple-item>
+        <sk-simple-item sk-label="definicoes.EntradaCTe.codigoBarras"  flex>
+            <sk-text-input sk-value="ctrl.codigoBarras" sk-restrict="[^0-9]"></sk-text-input>
+        </sk-simple-item>
+        <sk-simple-item sk-label="definicoes.EntradaCTe.linhaDigitavel"  flex>
+            <sk-text-input sk-value="ctrl.linhaDigitavel" sk-restrict="[^0-9]"></sk-text-input>
+        </sk-simple-item>
+        <sk-simple-item sk-label="definicoes.EntradaCTe.observacoesFatura" flex>
+            <sk-text-area sk-value="ctrl.obsFat" sk-height="150"></sk-text-area>
+        </sk-simple-item>
+    </sk-simple-form>
+</sk-vbox>

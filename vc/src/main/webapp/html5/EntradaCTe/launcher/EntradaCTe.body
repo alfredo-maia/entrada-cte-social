@@ -1,0 +1,11 @@
+<ignored>
+	<script src="html5/EntradaCTe/popup/PopUpLerChaveCTe.controller.js"></script>
+	<script src="html5/EntradaCTe/popup/PopUpVisualizarDadosXml.controller.js"></script>
+	<script src="html5/EntradaCTe/popup/PopUpOcorrenciasTransporte.controller.js"></script>
+	<script src="html5/EntradaCTe/popup/PopUpConfiguracao.controller.js"></script>
+	<script src="html5/EntradaCTe/popup/PopUpFreteForaCombinado.controller.js"></script>
+	<script src="html5/EntradaCTe/popup/PopUpNFeNaoEncontradas.controller.js"></script>
+	<script src="html5/EntradaCTe/popup/PopUpFaturaFretesLancados.controller.js"></script>
+	<script src="html5/EntradaCTe/popup/PopUpAnexosCTe.controller.js"></script>
+	<script src="html5/EntradaCTe/popup/PopUpProcessamentoXML.controller.js"></script>
+</ignored>

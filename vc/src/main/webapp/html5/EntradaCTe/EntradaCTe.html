@@ -1,0 +1,155 @@
+<sk-application ng-controller="EntradaCTeController as ctrl" creation-complete="ctrl.initLayout()">
+    
+    <sk-dataset id="dsNotasRecebidoId" entity-name="AD_VWCTERECEBIDO" sk-dataset-created="ctrl.onDatasetRecebidoCreated(dataset)" sk-standalone>
+        <sk-field pattern="*"></sk-field>
+    </sk-dataset>
+
+    <sk-dataset id="dsCTeReceberId" entity-name="AD_VWCTEARECEBER" sk-dataset-created="ctrl.onDatasetReceberCreated(dataset)" sk-standalone>
+        <sk-field pattern="*"></sk-field>
+    </sk-dataset>
+
+    <div style="overflow:hidden;" layout="row" flex>
+        <sk-sidenav class="high-contrast-panel" is-open="ctrl.isOpenNavFilter" sk-id="sideNavFilter" flex>
+            <sk-hbox gap="8" sk-margin="5px" sk-padding-left="13px" flex layout-align="start center">
+                <sk-checkbox ng-model="ctrl.chkEsconderPainel"><sk-i18n>definicoes.EntradaCTe.esconderAoAtualizar</sk-i18n></sk-checkbox>
+                <div class="btn-group">
+                    <button id="bntAtualizar" type="button" class="btn btn-default" ng-click="ctrl.atualizarGrid()">
+                        <span sk-i18n>definicoes.EntradaCTe.atualizar</span>
+                    </button>
+                    <button id="bntCloseFilters" type="button" class="btn btn-default btn-sk-sm" ng-click="ctrl.closeFilters()" sk-margin-left="5px">
+                        <sk-icon font-icon="arrow-left"></sk-icon>
+                    </button>
+                </div>
+            </sk-hbox>
+            <span sk-width="100%">
+                <sk-divider sk-margin-left="10px"></sk-divider>
+            </span>
+            <sk-simple-form sk-columns="1">
+                <sk-simple-item flex sk-label="definicoes.EntradaCTe.periodoDtEmissao">
+                    <sk-hbox gap="5" style="align-items: center;">
+                        <sk-date-input sk-value="ctrl.periodoDtEmissaoIni"></sk-date-input>
+                        <span> a </span>
+                        <sk-date-input sk-value="ctrl.periodoDtEmissaoFin"></sk-date-input>
+                    </sk-hbox>
+                </sk-simple-item>
+                <sk-simple-item flex sk-label="definicoes.EntradaCTe.periodoDtRecebimento">
+                    <sk-hbox gap="5" style="align-items: center;">
+                        <sk-date-input sk-value="ctrl.periodoDtRecebimentoIni"></sk-date-input>
+                        <span> a </span>
+                        <sk-date-input sk-value="ctrl.periodoDtRecebimentoFin"></sk-date-input>
+                    </sk-hbox>
+                </sk-simple-item>
+                <sk-simple-item sk-label="definicoes.EntradaCTe.nroNota">
+                    <sk-number-input sk-width="50%" sk-precision="0" sk-value="ctrl.nroNota"></sk-number-input>
+                </sk-simple-item>
+                <sk-simple-item sk-label="definicoes.EntradaCTe.empresa">
+                    <sk-pesquisa-input id="codEmpId" sk-entity-name="Empresa" sk-value="ctrl.codEmp" sk-field-name="CODEMP"></sk-pesquisa-input>
+                </sk-simple-item>
+                <sk-simple-item sk-label="definicoes.EntradaCTe.fornecedor">
+                    <sk-pesquisa-input id="codParcFornId" sk-entity-name="Parceiro" sk-value="ctrl.codParcForn" sk-field-name="CODPARC" sk-enviroment-criteria="ctrl.getCriteriaFornecedorTransportador()"></sk-pesquisa-input>
+                </sk-simple-item>
+                <sk-simple-item sk-label="definicoes.EntradaCTe.cliente">
+                    <sk-pesquisa-input id="codParcClienteId" sk-entity-name="Parceiro" sk-value="ctrl.codParcCliente" sk-field-name="CODPARC" sk-enviroment-criteria="ctrl.getCriteriaCliente()"></sk-pesquisa-input>
+                </sk-simple-item>
+                <sk-simple-item sk-label="definicoes.EntradaCTe.cfop">
+                    <sk-pesquisa-input id="codCFOPId" sk-entity-name="ClassificacaoFiscalOperacao" sk-value="ctrl.codCFOP" sk-field-name="CODCFO"></sk-pesquisa-input>
+                </sk-simple-item>
+                <sk-simple-item sk-label="definicoes.EntradaCTe.transpPrincipal">
+                    <sk-pesquisa-input id="codTranspPriId" sk-entity-name="Parceiro" sk-value="ctrl.codTranspPri" sk-field-name="CODPARC" sk-enviroment-criteria="ctrl.getCriteriaFornecedorTransportador()"></sk-pesquisa-input>
+                </sk-simple-item>
+                <sk-simple-item sk-label="definicoes.EntradaCTe.chaveCte">
+                    <sk-text-input sk-value="ctrl.chaveCTe" sk-size="44" sk-restrict="[^0-9]" ></sk-text-input>
+                </sk-simple-item>
+                <sk-simple-item sk-label="definicoes.EntradaCTe.chaveNfe">
+                    <sk-text-input sk-value="ctrl.chaveNFe" sk-size="44" sk-restrict="[^0-9]" ></sk-text-input>
+                </sk-simple-item>
+            </sk-simple-form>
+        </sk-sidenav>
+            <sk-vbox gap="8" flex style="background-color: #eee;">
+                <sk-resizable-rows style="overflow: hidden;">
+                    <div sk-height="50%" sk-resizable sk-direction="'bottom'">
+                        <sk-vbox flex>
+                            <sk-hbox sk-padding="5px" sk-width="100%" layout-align="start center" style="background-color: #eee;">
+                                <span sk-i18n style="font-size: 14px; font-weight: bold;" sk-margin-right="5px">definicoes.EntradaCTe.cteRecebido</span>
+                                <sk-grid-config sk-config-name="{{ctrl.gridConfigCTeRecebido}}" sk-margin-right="5px"></sk-grid-config>
+                                <sk-grid-printer sk-grid-controller="ctrl.gridCTeRecebido" class="btn-export" sk-title="Registros NF Recebidas" sk-margin-right="5px" sk-i18n></sk-grid-printer>
+                                <sk-navigator dataset="ctrl.dsCTeRecebido"></sk-navigator>
+                                <!--button id="bntRemoverRegistro" type="button" class="btn btn-default btn-sk-sm" ng-click="ctrl.removerRegistroEntrada()" sk-margin-left="5px" sk-margin-right="5px" sk-enabled="ctrl.podeExcluirNFRecebidas" sk-i18n>
+                                    <sk-icon font-icon="bin"></sk-icon>
+                                </button-->
+                                <button id="btnLerChaveCte" type="button" class="btn btn-default" ng-click="ctrl.lerChaveCTe()" sk-enabled="ctrl.habilitaBotaoLerChaveCTe" ng-if="ctrl.habilitaBotaoLerChaveCTe" sk-margin-right="5px">
+                                    <span sk-i18n>definicoes.EntradaCTe.lerChaveCTe</span>
+                                </button>
+                                <button id="btnDownloadXMLCTe2" type="button" class="btn btn-default" ng-click="ctrl.downloadXML(ctrl.dsCTeRecebido)" sk-enabled="ctrl.habilitaBotaoDownloadXml" ng-if="ctrl.habilitaBotaoDownloadXml" sk-margin-right="5px">
+                                    <span sk-i18n>definicoes.EntradaCTe.downloadXML</span>
+                                </button>
+                                <button id="btnOcorrenciasTransp" type="button" class="btn btn-default" ng-click="ctrl.openPopUpOcorrenciaTransp()" sk-enabled="ctrl.habilitaBotaoOcorrenciaTransporte" ng-if="ctrl.habilitaBotaoOcorrenciaTransporte" sk-margin-right="5px">
+                                    <span sk-i18n>definicoes.EntradaCTe.ocorrenciasTransporte</span>
+                                </button>
+                                <button id="btnConfiguracao" type="button" class="btn btn-default" ng-click="ctrl.openPopUpConfiguracao()" sk-margin-right="5px" sk-enabled="ctrl.habilitaBotaoConfig" ng-if="ctrl.habilitaBotaoConfig">
+                                    <span sk-i18n>definicoes.EntradaCTe.configuracoes</span>
+                                </button>
+                                <button id="btnAnexos" type="button" class="btn btn-default" ng-click="ctrl.openPopUpAnexos(ctrl.dsCTeRecebido)" sk-margin-right="5px" sk-enabled="ctrl.habilitaBtnAnexo" ng-if="ctrl.habilitaBtnAnexo">
+                                    <span sk-i18n>definicoes.EntradaCTe.anexos</span>
+                                </button>
+                                <button id="btnAnexos" type="button" class="btn btn-default" ng-click="ctrl.abrirCentral(ctrl.dsCTeRecebido)" sk-margin-right="5px">
+                                    <span sk-i18n>definicoes.EntradaCTe.lblAbrirCentral</span>
+                                </button>
+                                <sk-hbox flex layout-align="end">
+                                    <sk-action-button 
+                                        sk-padding-left="5px"
+                                        sk-padding-right="5px"
+                                        sk-entity-name="AD_VWCTERECEBIDO"
+                                        sk-resource-id="{{ ::ctrl.resourceID }}"
+                                        sk-access-resource-id="{{ ::ctrl.resourceID }}"
+                                        sk-context="ctrl.actionDsCTeRecebidoCtx">
+                                    </sk-action-button>
+                                    <sk-rows-counter sk-dataset="ctrl.dsCTeRecebido"></sk-rows-counter>
+                                </sk-hbox>
+                            </sk-hbox>
+                            <sk-datagrid id="gridCTeRecebido" 
+                                sk-dataset="ctrl.dsCTeRecebido"
+                                sk-on-datagrid-loaded="ctrl.onDatagridRecebidoLoaded(datagrid)"
+                                sk-allow-multiple-selection="true"
+                                sk-config-name="{{ctrl.gridConfigCTeRecebido}}"
+                                sk-editable="false"
+                                sk-focus-to-after-refresh="false"
+                                sk-disable-tour="true"
+                                sk-on-dbl-click="ctrl.openPopUpVisualizarDadosXml(ctrl.dsCTeRecebido)">
+                            </sk-datagrid>
+                        </sk-vbox>
+                    </div>
+                    <div style="height: 50%;">
+                        <sk-vbox flex>
+                            <sk-hbox sk-padding="5px" sk-width="100%" layout-align="start center" style="background-color: #eee;">
+                                <span sk-i18n style="font-size: 14px; font-weight: bold;" sk-margin-right="5px">definicoes.EntradaCTe.cteAreceber</span>
+                                <sk-grid-config sk-config-name="{{ctrl.gridConfigCTeReceber}}" sk-margin-right="5px"></sk-grid-config>
+                                <sk-grid-printer sk-grid-controller="ctrl.gridCTeReceber" class="btn-export" sk-title="Registros NF Previstas" sk-margin-right="5px" sk-i18n></sk-grid-printer>
+                                <sk-navigator dataset="ctrl.dsCTeReceber"></sk-navigator>
+                                <button id="btnDownloadXMLCTe" type="button" class="btn btn-default" ng-click="ctrl.downloadXML(ctrl.dsCTeReceber)" sk-margin-left="5px" sk-margin-right="5px" sk-enabled="ctrl.habilitaBotaoDownloadXml" ng-if="ctrl.habilitaBotaoDownloadXml">
+                                    <span sk-i18n>definicoes.EntradaCTe.downloadXML</span>
+                                </button>
+                                <button id="btnAnexos" type="button" class="btn btn-default" ng-click="ctrl.openPopUpAnexos(ctrl.dsCTeReceber)" sk-margin-right="5px"  sk-enabled="ctrl.habilitaBtnAnexo" ng-if="ctrl.habilitaBtnAnexo">
+                                    <span sk-i18n>definicoes.EntradaCTe.anexos</span>
+                                </button>
+                                <sk-hbox flex layout-align="end">
+                                    <sk-rows-counter sk-dataset="ctrl.dsCTeReceber"></sk-rows-counter>
+                                </sk-hbox>
+                            </sk-hbox>
+                            <sk-datagrid id="gridCTeReceber" 
+                                sk-datagrid-interceptor="ctrl"
+                                sk-dataset="ctrl.dsCTeReceber"
+                                sk-on-datagrid-loaded="ctrl.onDatagridReceberLoaded(datagrid)"
+                                sk-allow-multiple-selection="true"
+                                sk-config-name="{{ctrl.gridConfigCTeReceber}}"
+                                sk-editable="false"
+                                sk-focus-to-after-refresh="false"
+                                sk-disable-tour="true"
+                                sk-on-dbl-click="ctrl.openPopUpVisualizarDadosXml(ctrl.dsCTeReceber)">
+                            </sk-datagrid>
+                        </sk-vbox>
+                    </div>
+                </sk-resizable-rows>
+            </sk-vbox>
+    </div>
+</sk-application>
